@@ -14,6 +14,7 @@ load_config() {
     CLAUDE_DATA_DIR="${CLAUDE_DATA_DIR:-$HOME/.claude}"
     CLAUDE_SYNC_VERBOSE="${CLAUDE_SYNC_VERBOSE:-false}"
     CLAUDE_SYNC_COMMIT_MSG="${CLAUDE_SYNC_COMMIT_MSG:-Sync conversations - {date} {time} - {hostname}}"
+    CLAUDE_SCRIPTS_DIR="${CLAUDE_SCRIPTS_DIR:-$HOME/Documents/Scripts}"
 
     # Load shared config if exists (won't override env vars due to ${:-} syntax)
     if [ -f "$SCRIPT_DIR/.claude-sync-config" ]; then
@@ -61,6 +62,7 @@ show_config() {
     echo "  Encryption: $CLAUDE_SYNC_ENCRYPTION"
     echo "  Data directory: $CLAUDE_DATA_DIR"
     echo "  Backup retention: $CLAUDE_BACKUP_RETENTION_DAYS days"
+    echo "  Scripts directory: ${CLAUDE_SCRIPTS_DIR:-<not set>}"
 }
 
 # Verbose output helper

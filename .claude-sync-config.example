@@ -30,6 +30,10 @@ CLAUDE_DATA_DIR="${CLAUDE_DATA_DIR:-$HOME/.claude}"
 # Verbose output (true/false)
 CLAUDE_SYNC_VERBOSE="${CLAUDE_SYNC_VERBOSE:-false}"
 
+# Scripts directory - where global CLAUDE.md rules will be deployed after pull
+# Defaults to ~/Documents/Scripts — override if your Scripts folder is elsewhere
+CLAUDE_SCRIPTS_DIR="${CLAUDE_SCRIPTS_DIR:-$HOME/Documents/Scripts}"
+
 # Auto-commit message template
 # Available variables: {date}, {time}, {hostname}
 CLAUDE_SYNC_COMMIT_MSG="${CLAUDE_SYNC_COMMIT_MSG:-Sync conversations - {date} {time} - {hostname}}"

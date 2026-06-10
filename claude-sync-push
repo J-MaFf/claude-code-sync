@@ -70,17 +70,28 @@ mkdir -p "$REPO_DIR/projects"
 mkdir -p "$REPO_DIR/file-history"
 mkdir -p "$REPO_DIR/todos"
 
+# Collect global CLAUDE.md rules from Scripts directory
+if [ -n "$CLAUDE_SCRIPTS_DIR" ] && [ -f "$CLAUDE_SCRIPTS_DIR/CLAUDE.md" ]; then
+    mkdir -p "$SCRIPT_DIR/rules"
+    cp "$CLAUDE_SCRIPTS_DIR/CLAUDE.md" "$SCRIPT_DIR/rules/CLAUDE.md"
+    log_verbose "Collected CLAUDE.md from $CLAUDE_SCRIPTS_DIR"
+fi
+
 # Sync projects (conversations) - MERGE, don't delete
 echo "Merging local conversations into repo..."
 rsync -av --update "$CLAUDE_DIR/projects/" "$REPO_DIR/projects/"
 
 # Sync file-history - MERGE, don't delete
-echo "Merging file history..."
-rsync -av --update "$CLAUDE_DIR/file-history/" "$REPO_DIR/file-history/"
+if [ -d "$CLAUDE_DIR/file-history" ]; then
+  echo "Merging file history..."
+  rsync -av --update "$CLAUDE_DIR/file-history/" "$REPO_DIR/file-history/"
+fi
 
 # Sync todos - MERGE, don't delete
-echo "Merging todos..."
-rsync -av --update "$CLAUDE_DIR/todos/" "$REPO_DIR/todos/"
+if [ -d "$CLAUDE_DIR/todos" ]; then
+  echo "Merging todos..."
+  rsync -av --update "$CLAUDE_DIR/todos/" "$REPO_DIR/todos/"
+fi
 
 # Sync global history
 echo "Syncing global history..."
@@ -102,9 +113,10 @@ git add .
 
 # Use configured commit message template
 COMMIT_MSG="${CLAUDE_SYNC_COMMIT_MSG}"
-COMMIT_MSG="${COMMIT_MSG//\{date\}/$(date '+%Y-%m-%d')}"
-COMMIT_MSG="${COMMIT_MSG//\{time\}/$(date '+%H:%M:%S')}"
-COMMIT_MSG="${COMMIT_MSG//\{hostname\}/$(hostname)}"
+COMMIT_MSG=$(printf '%s' "$COMMIT_MSG" | sed \
+  -e "s/{date}/$(date '+%Y-%m-%d')/g" \
+  -e "s/{time}/$(date '+%H:%M:%S')/g" \
+  -e "s/{hostname}/$(hostname)/g")
 
 git commit -m "$COMMIT_MSG"
 

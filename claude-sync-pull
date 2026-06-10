@@ -108,6 +108,17 @@ chmod -R u+rwX,go-rwx "$CLAUDE_DIR/projects" 2>/dev/null || true
 chmod -R u+rwX,go-rwx "$CLAUDE_DIR/file-history" 2>/dev/null || true
 chmod -R u+rwX,go-rwx "$CLAUDE_DIR/todos" 2>/dev/null || true
 
+# Deploy global CLAUDE.md rules to Scripts directory
+if [ -f "$SCRIPT_DIR/rules/CLAUDE.md" ]; then
+    if [ -n "$CLAUDE_SCRIPTS_DIR" ] && [ -d "$CLAUDE_SCRIPTS_DIR" ]; then
+        echo "Deploying global CLAUDE.md to $CLAUDE_SCRIPTS_DIR..."
+        cp "$SCRIPT_DIR/rules/CLAUDE.md" "$CLAUDE_SCRIPTS_DIR/CLAUDE.md"
+    else
+        echo "Warning: CLAUDE_SCRIPTS_DIR not set or does not exist — skipping CLAUDE.md deploy."
+        echo "  Set CLAUDE_SCRIPTS_DIR in .claude-sync-config.local to enable this."
+    fi
+fi
+
 echo ""
 echo "Sync complete!"
 echo ""
